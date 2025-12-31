@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joc Ghicit Numărul</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+        }
+        input {
+            padding: 5px;
+            font-size: 16px;
+        }
+        button {
+            padding: 5px 10px;
+            font-size: 16px;
+        }
+        #rezultat {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Joc Ghicit Numărul</h1>
+    <p>Ghicește un număr între 1 și 100</p>
+    <input type="number" id="numar" min="1" max="100">
+    <button onclick="verificaNumar()">Ghicește</button>
+    <div id="rezultat"></div>
+
+    <script>
+        let numarSecret = Math.floor(Math.random() * 100) + 1;
+        let incercari = 0;
+
+        function verificaNumar() {
+            let ghicit = parseInt(document.getElementById('numar').value);
+            incercari++;
+            let mesaj = "";
+
+            if (isNaN(ghicit) || ghicit < 1 || ghicit > 100) {
+                mesaj = "Te rog introdu un număr valid între 1 și 100.";
+            } else if (ghicit < numarSecret) {
+                mesaj = "Numărul este mai mare!";
+            } else if (ghicit > numarSecret) {
+                mesaj = "Numărul este mai mic!";
+            } else {
+                mesaj = `Felicitări! Ai ghicit numărul ${numarSecret} în ${incercari} încercări.`;
+                // Reset joc
+                numarSecret = Math.floor(Math.random() * 100) + 1;
+                incercari = 0;
+            }
+
+            document.getElementById('rezultat').innerText = mesaj;
+            document.getElementById('numar').value = "";
+            document.getElementById('numar').focus();
+        }
+    </script>
+</body>
+</html>
